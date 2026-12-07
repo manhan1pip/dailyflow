@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Flow — Your Personal Space</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">D</div>
+      <div>
+        <h2>Daily Flow</h2>
+        <small>YOUR PERSONAL SPACE</small>
+      </div>
+    </div>
+
+    <p class="nav-label">WORKSPACE</p>
+
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+      <button class="nav-btn" data-page="tasks">▤ <span>My Tasks</span></button>
+      <button class="nav-btn" data-page="habits">◷ <span>My Habits</span></button>
+      <button class="nav-btn" data-page="garden">✿ <span>My Garden</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="profile-avatar">M</div>
+      <div>
+        <strong>My Workspace</strong>
+        <small>Personal account</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">YOUR PRODUCTIVITY SPACE</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="date-display" id="todayDate"></div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+
+      <div class="welcome-card">
+        <div>
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2>Make today count.</h2>
+          <p>Small steps. Consistent progress.</p>
+          <button class="primary-btn" data-go="tasks">+ Add a task</button>
+        </div>
+        <div class="welcome-mark">D</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Tasks completed</span>
+          <h2 id="completedStat">0</h2>
+          <small>All time</small>
+        </div>
+        <div class="stat-card">
+          <span>Pending tasks</span>
+          <h2 id="pendingStat">0</h2>
+          <small>Waiting for you</small>
+        </div>
+        <div class="stat-card">
+          <span>Habits completed</span>
+          <h2 id="habitStat">0</h2>
+          <small>Today</small>
+        </div>
+        <div class="stat-card">
+          <span>Garden level</span>
+          <h2 id="gardenStat">1 / 7</h2>
+          <small id="gardenName">Seed</small>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR WORK</p>
+              <h3>Recent tasks</h3>
+            </div>
+            <button class="text-btn" data-go="tasks">View all →</button>
+          </div>
+          <div id="recentTasks" class="task-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">DAILY ROUTINE</p>
+              <h3>Today's habits</h3>
+            </div>
+            <button class="text-btn" data-go="habits">View all →</button>
+          </div>
+          <div id="recentHabits" class="habit-list"></div>
+        </div>
+      </div>
+
+      <div class="panel progress-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">YOUR JOURNEY</p>
+            <h3>Daily progress</h3>
+          </div>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill"></div>
+        </div>
+        <small id="progressText">Start your day by completing a task.</small>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="page" id="tasks">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">STAY ORGANIZED</p>
+            <h3>My Tasks</h3>
+          </div>
+          <span class="count-label" id="taskCount">0 tasks</span>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <input id="taskInput" type="text" placeholder="What needs to be done?" maxlength="100" required>
+          <button class="primary-btn" type="submit">+ Add Task</button>
+        </form>
+
+        <div id="allTasks" class="task-list"></div>
+      </div>
+    </section>
+
+    <!-- HABITS -->
+    <section class="page" id="habits">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">BUILD CONSISTENCY</p>
+            <h3>My Habits</h3>
+          </div>
+          <span class="count-label" id="habitCount">0 habits</span>
+        </div>
+
+        <form id="habitForm" class="task-form">
+          <input id="habitInput" type="text" placeholder="Add a new habit..." maxlength="60" required>
+          <button class="primary-btn" type="submit">+ Add Habit</button>
+        </form>
+
+        <div id="allHabits" class="habit-list"></div>
+      </div>
+    </section>
+
+    <!-- GARDEN -->
+    <section class="page" id="garden">
+      <div class="panel garden-panel">
+        <p class="eyebrow">YOUR PERSONAL GARDEN</p>
+        <h2 id="treeName">Seed</h2>
+        <p id="treeDescription">Every small action helps your garden grow.</p>
+
+        <div class="tree-stage" id="treeVisual">
+          <div class="ground"></div>
+          <div class="seed">●</div>
+        </div>
+
+        <div class="garden-progress">
+          <div class="panel-heading">
+            <strong>Growth progress</strong>
+            <strong id="growthPercent">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="growthBar"></div>
+          </div>
+          <p id="growthInfo">Complete tasks and habits to grow your tree.</p>
+        </div>
+
+        <div class="levels-grid" id="levelsGrid"></div>
+      </div>
+    </section>
+
+    <footer>DAILY FLOW <span>•</span> BUILD YOUR EVERYDAY</footer>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
